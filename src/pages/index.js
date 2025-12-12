@@ -20,7 +20,7 @@ export default function TodoPage() {
     try {
       const res = await fetch("/api/todos", { credentials: "include" });
       if (res.status === 401) {
-        // not authenticated
+        
         router.push("/login");
         return;
       }
@@ -37,7 +37,7 @@ export default function TodoPage() {
     loadTodos();
   }, []);
 
-  // --- OPEN MODALS ---
+  
   const openAddModal = () => {
     setEditingTodo(null);
     setModalOpen(true);
@@ -48,12 +48,12 @@ export default function TodoPage() {
     setModalOpen(true);
   };
 
-  // --- SAVE TODO (CREATE or UPDATE) ---
+  
   const saveTodo = async (title, description) => {
     if (!title.trim()) return;
 
     if (editingTodo) {
-      // Update existing
+     
       try {
         const res = await fetch(`/api/todos/${editingTodo.id}`, {
           method: "PUT",
@@ -69,7 +69,7 @@ export default function TodoPage() {
         }
       } catch (err) { console.error(err); }
     } else {
-      // Create new via API
+     
       try {
         const res = await fetch("/api/todos", {
           method: "POST",
@@ -89,7 +89,6 @@ export default function TodoPage() {
     setModalOpen(false);
   };
 
-  // --- TOGGLE COMPLETED ---
   const toggleComplete = async (id) => {
     const todo = todos.find(t => t.id === id);
     if (!todo) return;
@@ -109,7 +108,6 @@ export default function TodoPage() {
     } catch (err) { console.error(err); }
   };
 
-  // --- DELETE TODO ---
   const deleteTodo = async (id) => {
     try {
       const res = await fetch(`/api/todos/${id}`, {
@@ -139,7 +137,7 @@ export default function TodoPage() {
         </div>
       </div>
 
-      {/* Add Button */}
+      {}
       <button
         className="bg-blue-600 text-white px-4 py-2 rounded mb-4"
         onClick={openAddModal}
@@ -147,7 +145,7 @@ export default function TodoPage() {
         + Add Task
       </button>
 
-      {/* Search */}
+      {}
       <input
         className="w-full border p-2 rounded mb-4"
         placeholder="Search..."
@@ -183,7 +181,7 @@ export default function TodoPage() {
         />
       )}
 
-      {/* Modal */}
+      {}
       <TodoModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}

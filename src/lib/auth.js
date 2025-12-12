@@ -1,4 +1,3 @@
-// lib/auth.js
 import jwt from "jsonwebtoken";
 import cookie from "cookie";
 
@@ -22,8 +21,8 @@ export function setTokenCookie(res, token) {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 24 * 7, // 7 days
-    // secure: process.env.NODE_ENV === "production", // enable in prod
+    maxAge: 60 * 60 * 24 * 7, 
+    
   });
   res.setHeader("Set-Cookie", cookieStr);
 }
